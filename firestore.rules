@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function permitido() {
+      return request.auth != null && request.auth.uid in ['UID_USUARIO_1', 'UID_USUARIO_2'];
+    }
+    match /usuarios/{uid} {
+      allow read: if permitido();
+      allow write: if permitido() && request.auth.uid == uid;
+    }
+    match /items/{id} { allow read, write: if permitido(); }
+    match /resumen/{id} { allow read, write: if permitido(); }
+    match /mensajes/{id} {
+      allow read: if permitido();
+      allow create: if permitido()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email;
+    }
+  }
+}
