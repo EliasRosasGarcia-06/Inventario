@@ -1,0 +1,6 @@
+# The Firebase web config is public by design: it ships in the browser bundle,
+# and access is controlled by firestore.rules. Some of these variables are marked
+# as secret in Netlify, so without this exemption the secret scan fails the build.
+# Scanning stays on for every other variable.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY,VITE_FIREBASE_AUTH_DOMAIN,apiKey,authDomain"
